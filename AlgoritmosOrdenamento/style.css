@@ -1,0 +1,177 @@
+  * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tahoma', sans-serif;
+        }
+        
+        body {
+            background-image: image(url(../../../../xampp/htdocs/sessao_php_fixed/imagem99.jpg));
+            background-size: cover;
+            color: #000;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .window {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-top-color: #dfdfdf;
+            border-left-color: #dfdfdf;
+            border-right-color: #808080;
+            border-bottom-color: #808080;
+            box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+        
+        .title-bar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: white;
+            padding: 3px 5px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #808080;
+        }
+        
+        .title-bar-text {
+            font-size: 13px;
+            font-weight: bold;
+        }
+        
+        .title-bar-controls {
+            display: flex;
+        }
+        
+        .title-bar-controls button {
+            width: 16px;
+            height: 14px;
+            background: #c0c0c0;
+            border: 1px solid;
+            border-top-color: #dfdfdf;
+            border-left-color: #dfdfdf;
+            border-right-color: #808080;
+            border-bottom-color: #808080;
+            font-size: 8px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 2px;
+        }
+        
+        .window-body {
+            padding: 15px;
+        }
+        
+        .field-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        label {
+            width: 180px;
+            font-size: 13px;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            background: white;
+            border: 1px solid;
+            border-top-color: #808080;
+            border-left-color: #808080;
+            border-right-color: #dfdfdf;
+            border-bottom-color: #dfdfdf;
+            padding: 3px 5px;
+            font-size: 13px;
+        }
+        
+        .buttons-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        button {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-top-color: #dfdfdf;
+            border-left-color: #dfdfdf;
+            border-right-color: #808080;
+            border-bottom-color: #808080;
+            padding: 5px 15px;
+            font-size: 12px;
+            cursor: pointer;
+            min-height: 23px;
+        }
+        
+        button:active {
+            border-top-color: #808080;
+            border-left-color: #808080;
+            border-right-color: #dfdfdf;
+            border-bottom-color: #dfdfdf;
+        }
+        
+        .results-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .result-box {
+            background: white;
+            border: 1px solid;
+            border-top-color: #808080;
+            border-left-color: #808080;
+            border-right-color: #dfdfdf;
+            border-bottom-color: #dfdfdf;
+            padding: 10px;
+            min-height: 80px;
+        }
+        
+        .result-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #000080;
+        }
+        
+        .result-content {
+            font-size: 14px;
+            word-break: break-all;
+        }
+        
+        .status-bar {
+            background: #c0c0c0;
+            border-top: 1px solid #808080;
+            padding: 3px 5px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            color: white;
+            font-size: 11px;
+            text-align: center;
+        }
+        
+        @media (max-width: 600px) {
+            .buttons-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .results-area {
+                grid-template-columns: 1fr;
+            }
+        }

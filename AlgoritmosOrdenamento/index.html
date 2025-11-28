@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmos de Ordenação - Windows 98 Style</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tahoma', sans-serif;
+        }
+        
+        body {
+            background: #008080 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="%23008080" width="100" height="100"/><path d="M0 0L100 100M100 0L0 100" stroke="white" stroke-width="1"/></svg>');
+            color: #000;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: url('windows-988.webp');
+            background-position: center;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        
+        .window {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-top-color: #dfdfdf;
+            border-left-color: #dfdfdf;
+            border-right-color: #808080;
+            border-bottom-color: #808080;
+            box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+        
+        .title-bar {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: white;
+            padding: 3px 5px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #808080;
+        }
+        
+        .title-bar-text {
+            font-size: 13px;
+            font-weight: bold;
+        }
+        
+        .title-bar-controls {
+            display: flex;
+        }
+        
+        .title-bar-controls button {
+            width: 16px;
+            height: 14px;
+            background: #c0c0c0;
+            border: 1px solid;
+            border-top-color: #dfdfdf;
+            border-left-color: #dfdfdf;
+            border-right-color: #808080;
+            border-bottom-color: #808080;
+            font-size: 8px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 2px;
+        }
+        
+        .window-body {
+            padding: 15px;
+        }
+        
+        .field-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        label {
+            width: 180px;
+            font-size: 13px;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            background: white;
+            border: 1px solid;
+            border-top-color: #808080;
+            border-left-color: #808080;
+            border-right-color: #dfdfdf;
+            border-bottom-color: #dfdfdf;
+            padding: 3px 5px;
+            font-size: 13px;
+        }
+        
+        .buttons-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        button {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-top-color: #dfdfdf;
+            border-left-color: #dfdfdf;
+            border-right-color: #808080;
+            border-bottom-color: #808080;
+            padding: 5px 15px;
+            font-size: 12px;
+            cursor: pointer;
+            min-height: 23px;
+        }
+        
+        button:active {
+            border-top-color: #808080;
+            border-left-color: #808080;
+            border-right-color: #dfdfdf;
+            border-bottom-color: #dfdfdf;
+        }
+        
+        .results-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .result-box {
+            background: white;
+            border: 1px solid;
+            border-top-color: #808080;
+            border-left-color: #808080;
+            border-right-color: #dfdfdf;
+            border-bottom-color: #dfdfdf;
+            padding: 10px;
+            min-height: 80px;
+        }
+        
+        .result-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #000080;
+        }
+        
+        .result-content {
+            font-size: 14px;
+            word-break: break-all;
+        }
+        
+        .status-bar {
+            background: #c0c0c0;
+            border-top: 1px solid #808080;
+            padding: 3px 5px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            color: white;
+            font-size: 11px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+        
+        @media (max-width: 600px) {
+            .buttons-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .results-area {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Janela principal -->
+    <div class="window">
+        <div class="title-bar">
+            <div class="title-bar-text">Algoritmos de Ordenação</div>
+            <div class="title-bar-controls">
+                <button aria-label="Minimize">_</button>
+                <button aria-label="Maximize">□</button>
+                <button aria-label="Close">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="field-row">
+                <label for="numberInput">Digite números (separados por vírgula):</label>
+                <input type="text" id="numberInput" value="5,3,8,1,9,2,7,4,6">
+            </div>
+            
+            <div class="buttons-row">
+                <button id="bubbleSortBtn">Executar Bubble Sort</button>
+                <button id="selectionSortBtn">Executar Selection Sort</button>
+                <button id="insertionSortBtn">Executar Insertion Sort</button>
+                <button id="mergeSortBtn">Executar Merge Sort</button>
+            </div>
+            
+            <div class="results-area">
+                <div class="result-box">
+                    <div class="result-title">Lista Original:</div>
+                    <div class="result-content" id="originalList">5,3,8,1,9,2,7,4,6</div>
+                </div>
+                <div class="result-box">
+                    <div class="result-title">Resultado Ordenado:</div>
+                    <div class="result-content" id="sortedList">-</div>
+                </div>
+            </div>
+        </div>
+        <div class="status-bar">
+            <p class="status-bar-field">Pronto</p>
+            <p class="status-bar-field">Algoritmos de Ordenação</p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Windows 98 Style - Algoritmos de Ordenação
+    </div>
+
+    <script>
+        // Elementos da interface
+        const numberInput = document.getElementById('numberInput');
+        const bubbleSortBtn = document.getElementById('bubbleSortBtn');
+        const selectionSortBtn = document.getElementById('selectionSortBtn');
+        const insertionSortBtn = document.getElementById('insertionSortBtn');
+        const mergeSortBtn = document.getElementById('mergeSortBtn');
+        const originalListElement = document.getElementById('originalList');
+        const sortedListElement = document.getElementById('sortedList');
+        const statusBarField = document.querySelector('.status-bar-field');
+
+        // Variável para armazenar a lista original
+        let originalArray = [];
+
+        // Função para converter string de entrada em array de números
+        function parseInput(input) {
+            return input.split(',').map(num => parseInt(num.trim())).filter(num => !isNaN(num));
+        }
+
+        // Função para atualizar a lista original
+        function updateOriginalList() {
+            originalArray = parseInput(numberInput.value);
+            originalListElement.textContent = originalArray.join(', ');
+        }
+
+        // Algoritmo Bubble Sort
+        function bubbleSort(arr) {
+            const array = [...arr]; // Cria uma cópia para não modificar o original
+            const n = array.length;
+            
+            for (let i = 0; i < n - 1; i++) {
+                for (let j = 0; j < n - i - 1; j++) {
+                    if (array[j] > array[j + 1]) {
+                        // Troca os elementos
+                        [array[j], array[j + 1]] = [array[j + 1], array[j]];
+                    }
+                }
+            }
+            
+            return array;
+        }
+
+        // Algoritmo Selection Sort
+        function selectionSort(arr) {
+            const array = [...arr]; // Cria uma cópia para não modificar o original
+            const n = array.length;
+            
+            for (let i = 0; i < n - 1; i++) {
+                let minIndex = i;
+                
+                // Encontra o índice do menor elemento no subarray não ordenado
+                for (let j = i + 1; j < n; j++) {
+                    if (array[j] < array[minIndex]) {
+                        minIndex = j;
+                    }
+                }
+                
+                // Troca o elemento atual com o menor encontrado
+                if (minIndex !== i) {
+                    [array[i], array[minIndex]] = [array[minIndex], array[i]];
+                }
+            }
+            
+            return array;
+        }
+
+        // Algoritmo Insertion Sort
+        function insertionSort(arr) {
+            const array = [...arr]; // Cria uma cópia para não modificar o original
+            const n = array.length;
+            
+            for (let i = 1; i < n; i++) {
+                let key = array[i];
+                let j = i - 1;
+                
+                // Move os elementos do array[0..i-1] que são maiores que key
+                // para uma posição à frente de sua posição atual
+                while (j >= 0 && array[j] > key) {
+                    array[j + 1] = array[j];
+                    j--;
+                }
+                
+                array[j + 1] = key;
+            }
+            
+            return array;
+        }
+
+        // Algoritmo Merge Sort
+        function mergeSort(arr) {
+            if (arr.length <= 1) {
+                return arr;
+            }
+            
+            const mid = Math.floor(arr.length / 2);
+            const left = arr.slice(0, mid);
+            const right = arr.slice(mid);
+            
+            return merge(mergeSort(left), mergeSort(right));
+        }
+
+        function merge(left, right) {
+            let result = [];
+            let leftIndex = 0;
+            let rightIndex = 0;
+            
+            // Combina os arrays ordenados
+            while (leftIndex < left.length && rightIndex < right.length) {
+                if (left[leftIndex] < right[rightIndex]) {
+                    result.push(left[leftIndex]);
+                    leftIndex++;
+                } else {
+                    result.push(right[rightIndex]);
+                    rightIndex++;
+                }
+            }
+            
+            // Adiciona os elementos restantes
+            return result.concat(left.slice(leftIndex)).concat(right.slice(rightIndex));
+        }
+
+        // Função para executar e exibir o resultado de um algoritmo
+        function executeAlgorithm(algorithm, algorithmName) {
+            // Atualiza a lista original se necessário
+            updateOriginalList();
+            
+            if (originalArray.length === 0) {
+                alert('Por favor, digite uma sequência válida de números.');
+                return;
+            }
+            
+            // Atualiza status
+            statusBarField.textContent = `Executando ${algorithmName}...`;
+            
+            // Executa o algoritmo e exibe o resultado
+            const startTime = performance.now();
+            const sortedArray = algorithm(originalArray);
+            const endTime = performance.now();
+            
+            sortedListElement.textContent = sortedArray.join(', ');
+            
+            // Atualiza status
+            statusBarField.textContent = `${algorithmName} concluído em ${(endTime - startTime).toFixed(2)}ms`;
+            
+            console.log(`${algorithmName} executado em ${(endTime - startTime).toFixed(2)}ms`);
+        }
+
+        // Event listeners para os botões
+        bubbleSortBtn.addEventListener('click', () => executeAlgorithm(bubbleSort, 'Bubble Sort'));
+        selectionSortBtn.addEventListener('click', () => executeAlgorithm(selectionSort, 'Selection Sort'));
+        insertionSortBtn.addEventListener('click', () => executeAlgorithm(insertionSort, 'Insertion Sort'));
+        mergeSortBtn.addEventListener('click', () => executeAlgorithm(mergeSort, 'Merge Sort'));
+
+        // Atualizar lista original quando o campo de entrada mudar
+        numberInput.addEventListener('input', updateOriginalList);
+
+        // Inicializar a lista original
+        updateOriginalList();
+    </script>
+</body>
+</html>
